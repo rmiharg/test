@@ -4,8 +4,8 @@
  * in jb.js arms the chain only when the run page was reached from here. */
 
 var TARGET = {
-  hen: "log=1&exploit=run&payload=hen.bin",
-  goldhen: "log=1&exploit=run&mode=goldhen",
+  hen: "log=1&exploit=run&kevent=1&payload=hen.bin",
+  goldhen: "log=1&exploit=run&kevent=1&mode=goldhen",
 };
 
 /* Forward diagnostic/override parameters from the landing URL to the
