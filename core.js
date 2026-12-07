@@ -63,7 +63,7 @@ const HX_MEM_PROFILES = [
 
   {
     name: "mem3-verylow",
-    slots: 800000,
+    slots: 5000000,
     drain: 12,
     drainsz: 0x4000,
     slab: 0x100000,
