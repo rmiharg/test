@@ -664,10 +664,11 @@ PS4["14.04"] = Object.assign({}, PS4["14.02"], {
   alias_of: "14.02-webkit-shifted",
 
   fw_status:
-    "state=14.04 " +
+    "state=14.04-FULL " +
     "webkit=14.04-measured(+0x4000-from-13.50,POP_R8-relocated) " +
     "kernel=afterglow (apm-UAF, own kernel stage) " +
-    "payload=hen.bin|goldhen.bin",
+    "payload=hen.bin|goldhen.bin " +
+    "shellcore=30-patches-carried-from-14.02 proc=p_comm+path",
 
   /* --- confirmed from 1404.js (García Casado) --- */
   wk_POP_RDI_RET: 0x60480,
@@ -729,6 +730,66 @@ PS4["14.04"] = Object.assign({}, PS4["14.02"], {
   k_arg1_maxfiles:         0x22cc474,
   k_prison0:               0x0111fa18,
   k_rootvnode:             0x02136e90,
+
+  /* --- HEN kpayload data offsets (from yxbxO/ps4-hen 0c44032 1404.c) --- */
+  k1404_allproc:                         0x022bbd00,
+  k1404_security_flags:                  0x06380514,
+  k1404_target_id:                       0x063804c8,
+  k1404_qa_flags:                        0x063804d4,
+  k1404_utoken_flags:                    0x063804f0,
+  k1404_root_vnode:                      0x02136e90,
+
+  /* --- HEN kpayload function offsets (from 1404.c) --- */
+  k1404_hook_xfast_syscall:              0x001c0,
+  k1404_hook_sysent:                     0x1102b70,
+  k1404_hook_amd_syscall_patch1:         0x0000490,
+  k1404_hook_amd_syscall_patch2:         0x00004b5,
+  k1404_hook_amd_syscall_patch3:         0x00004b9,
+  k1404_hook_amd_syscall_patch4:         0x00004c2,
+  k1404_hook_dmpml4i:                    0x031be1c4,
+  k1404_hook_dmpdpi:                     0x031be1c8,
+  k1404_hook_pml4pml4i:                  0x031be214,
+  k1404_hook_pml4base:                   0x01ac34,
+  k1404_hook_doreti_iret:                0x03e5177,
+  k1404_hook_mprotect_fix1:              0x01a0f04,
+  k1404_hook_mprotect_fix2:              0x01a0f10,
+  k1404_hook_mmap_self:                  0x000d82f,
+  k1404_hook_vm_map_protect_check:       0x003fc83f,
+  k1404_hook_ptrace_check:               0x0041e835,
+  k1404_hook_aio_rw_check:               0x003e7e97,
+  k1404_hook_mountpfs_setkeys1:          0x006a3e39,
+  k1404_hook_mountpfs_setkeys2:          0x006a406a,
+
+  /* --- SceShellUI patches (userland, carried from 14.02) --- */
+  k1404_patch_sblRcMgrIsAllowDebugMenu:  0x0001d100,
+  k1404_patch_sblRcMgrIsStoreMode:       0x0001d460,
+  k1404_patch_CreateUserForIDU:          0x0018b3b0,
+  k1404_patch_remote_play_menu:          0x00ec8be2,
+
+  /* --- SceShellCore patches (userland, carried from 14.02) --- */
+  k1404_patch_app_installer:             0x001389a0,
+  k1404_patch_check_system_version:      0x003ca3a7,
+  k1404_patch_check_title_system_update: 0x003cd5f0,
+  k1404_patch_sceKernelIsGenuineCEX1:    0x0016f5a4,
+  k1404_patch_sceKernelIsGenuineCEX2:    0x00874c14,
+  k1404_patch_sceKernelIsGenuineCEX3:    0x008c4f32,
+  k1404_patch_sceKernelIsGenuineCEX4:    0x00a287e4,
+  k1404_patch_nidf_libSceDipsw1:         0x0016f5d2,
+  k1404_patch_nidf_libSceDipsw2:         0x0024e11c,
+  k1404_patch_nidf_libSceDipsw3:         0x00874c42,
+  k1404_patch_nidf_libSceDipsw4:         0x00a28812,
+  k1404_patch_enable_data_mount:         0x00323380,
+  k1404_patch_enable_psvr:               0x00dafb80,
+  k1404_patch_enable_fpkg:               0x003de07f,
+  k1404_patch_fake_free:                 0x00fd13f9,
+  k1404_patch_pkg_installer:             0x00a11d31,
+  k1404_patch_ext_hdd:                   0x0061465d,
+  k1404_patch_debug_trophies:            0x0074d5e9,
+  k1404_patch_disable_screenshot:        0x000d2216,
+
+  /* --- proc struct offsets --- */
+  k1404_proc_p_comm_offset:              0x00000454,
+  k1404_proc_path_offset:                0x00000474,
 });
 
 export function offsetsFor(uaString) {
