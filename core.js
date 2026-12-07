@@ -92,15 +92,15 @@ const HX_MEM_PROFILES = [
   {
     name: "mem5-extreme",
     slots: 8192,
-    drain: 4,
+    drain: 12,
     drainsz: 0x4000,
-    slab: 0x10000,
-    bfly: 0x10000,
+    slab: 0x100000,
+    bfly: 0x30000,
     sep: 0x4000,
-    early: 0x10000,
-    guard: 0x18000,
-    pred: 0x10000,
-    final: 0x10000,
+    early: 0x30000,
+    guard: 0x40000,
+    pred: 0x30000,
+    final: 0x30000,
   },
 ];
 
