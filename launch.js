@@ -4,8 +4,8 @@
  * in jb.js arms the chain only when the run page was reached from here. */
 
 var TARGET = {
-  hen: "log=1&exploit=run&kevent=1&payload=hen.bin",
-  goldhen: "log=1&exploit=run&kevent=1&mode=goldhen",
+  hen: "log=1&exploit=run&kevent=1&mem=4&payload=hen.bin",
+  goldhen: "log=1&exploit=run&kevent=1&mem=4&mode=goldhen",
 };
 
 /* Forward diagnostic/override parameters from the landing URL to the
@@ -17,7 +17,7 @@ var TARGET = {
   try {
     var q = new URLSearchParams(location.search);
     var add = "";
-    var keys = ["kbase", "idt", "seed", "libc", "pkb", "verbose", "attempts", "kevent"];
+    var keys = ["kbase", "idt", "seed", "libc", "pkb", "verbose", "attempts", "kevent", "mem"];
     for (var i = 0; i < keys.length; i++) {
       var v = q.get(keys[i]);
       if (v !== null) add += "&" + keys[i] + "=" + encodeURIComponent(v);
