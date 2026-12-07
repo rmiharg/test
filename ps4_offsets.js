@@ -700,6 +700,35 @@ PS4["14.04"] = Object.assign({}, PS4["14.02"], {
   k__error: 0x1a0f0,                  /* libkernel, unchanged */
   wk___imp_pthread_create: 0x3cbdc00, /* 0x3cb9c00 + 0x4000 */
   k_pthread_create: 0x21790,          /* libkernel, unchanged */
+
+  /* --- kernel data offsets (dump-verified from yxbxO/ps4-hen@0c44032 1404.c) --- */
+  k_stubs: {
+    3: 0x2c170, 4: 0x2b8d0, 5: 0x2b970, 6: 0x2d620,
+    20: 0x2cb70, 23: 0x2b6f0, 24: 0x2d5e0, 25: 0x2b4d0,
+    30: 0x2c9d0, 54: 0x2cff0, 92: 0x2b650, 97: 0x2d050,
+    98: 0x2b5f0, 104: 0x2d380, 105: 0x2b490, 106: 0x2d480,
+    118: 0x2b2f0, 135: 0x2c280, 240: 0x2d4c0, 331: 0x2c6b0,
+    432: 0x2b510, 466: 0x2cc70, 487: 0x2ba80, 488: 0x2bd10,
+    538: 0x2b430, 539: 0x2b4f0, 544: 0x2beb0, 545: 0x2ca30,
+    632: 0x2d090, 633: 0x2d840, 662: 0x2ccb0, 663: 0x2c3e0,
+    664: 0x2d740, 666: 0x2d540, 669: 0x2bdf0,
+  },
+  k_idt_rsvd:              0x1c1d40,  /* inherited from 13.00 chain */
+  k_sysctl_handle_int:     0x3fa090,
+  k_jmp_rsi:               0x47b31,
+  k_kl_lock:               0xe6c20,
+  k_evf_cv:                0x0,
+  k_sysent:                0x1102b70,
+  k_sysent_661:            0x110a760,
+  k_oid_kern_file:         0x1a2f8a0,
+  k_oid_maxfilesperproc:   0x1a2f950,
+  k_oid_maxprocperuid:     0x1a3ba88,
+  k_oid_maxfiles:          0x1a2f9a8,
+  k_arg1_maxfilesperproc:  0x22cc47c,
+  k_arg1_maxprocperuid:    0x22cc478,
+  k_arg1_maxfiles:         0x22cc474,
+  k_prison0:               0x0111fa18,
+  k_rootvnode:             0x02136e90,
 });
 
 export function offsetsFor(uaString) {
