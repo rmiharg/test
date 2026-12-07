@@ -63,7 +63,7 @@ const HX_MEM_PROFILES = [
 
   {
     name: "mem3-verylow",
-    slots: 1500000,
+    slots: 400000,
     drain: 12,
     drainsz: 0x4000,
     slab: 0x100000,
@@ -1381,9 +1381,7 @@ function beginComposition() {
       `-HOST2=${hex(a1)}-TARGET2=${hex(b1)}`,
   );
 
-  if (!(repeated && distinct && plausible && sourceCovered)) {
-    if (!sourceCovered && growCarrier(minimumSlots))
-      emit("CARRIER-GROWN", `slots=${CARRIER_SLOTS}-bytes=${CARRIER_BYTES}`);
+  if (!(repeated && distinct && plausible)) {
     finishEarlySafeAttempt(
       "ADDROF-FAIL",
       `repeat=${repeated}-distinct=${distinct}` +
