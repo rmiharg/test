@@ -1,5 +1,5 @@
 let DRAIN_COUNT = 512;
-const AUTO_RETRY_DELAY_MS = 50;
+const AUTO_RETRY_DELAY_MS = 1500;
 
 const K = 2;
 const DUPLICATE_INDEX = 2;
