@@ -1247,8 +1247,6 @@ function runGroomAndLoad() {
   try {
     emit("SSV-GROOM-ENTER", `n=${DRAIN_COUNT}`);
     const channel = new MessageChannel();
-    channel.port1.close();
-    channel.port2.close();
 
     for (let i = 0; i < DRAIN_COUNT; ++i)
       keepAlive[keepIndex++] = buffer(DRAIN_SIZE);
@@ -1282,6 +1280,10 @@ function runGroomAndLoad() {
       earlyHole,
       finalHole,
     ]);
+
+    channel.port1.close();
+    channel.port2.close();
+
     loadHistoryCritical();
 
     outerGraph = null;
