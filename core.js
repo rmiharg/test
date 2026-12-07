@@ -91,7 +91,7 @@ const HX_MEM_PROFILES = [
 
   {
     name: "mem5-extreme",
-    slots: 250000,
+    slots: 8192,
     drain: 4,
     drainsz: 0x4000,
     slab: 0x10000,
