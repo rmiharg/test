@@ -4,8 +4,8 @@
  * in jb.js arms the chain only when the run page was reached from here. */
 
 var TARGET = {
-  hen: "log=1&afterglow=run&payload=hen.bin",
-  goldhen: "log=1&afterglow=run&mode=goldhen",
+  hen: "log=1&exploit=run&payload=hen.bin",
+  goldhen: "log=1&exploit=run&mode=goldhen",
 };
 
 /* Forward diagnostic/override parameters from the landing URL to the
@@ -30,7 +30,7 @@ var TARGET = {
 })();
 
 var AUTOSTART_SECONDS = 5;
-var STORE_KEY = "afterglow.choice";
+var STORE_KEY = "rmiharg.choice";
 
 var form = document.getElementById("pick");
 var autoBox = document.getElementById("auto");
@@ -87,7 +87,7 @@ function cacheBusy() {
    The timestamp guard, not a once-per-session flag: a second update later in
    the same session must still be picked up, and two reloads inside ten
    seconds would be a loop. */
-var SWAP_KEY = "afterglow.swapped";
+var SWAP_KEY = "rmiharg.swapped";
 
 function swapAndReload() {
   var last = 0;
