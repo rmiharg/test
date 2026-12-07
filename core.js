@@ -90,17 +90,19 @@ const HX_MEM_PROFILES = [
   },
 
   {
-    name: "mem5-extreme",
-    slots: 8192,
-    drain: 12,
+    // run47: tuned from reference launch.js (v=hen184-run47).
+    // bfly/early/final/sep were too small — clone butterfly never landed.
+    name: "mem5-run47",
+    slots: 8700000,
+    drain: 16,
     drainsz: 0x4000,
-    slab: 0x100000,
-    bfly: 0x30000,
-    sep: 0x4000,
-    early: 0x30000,
-    guard: 0x40000,
-    pred: 0x30000,
-    final: 0x30000,
+    slab: 0x290000,
+    bfly: 0x60000,
+    sep: 0x10000,
+    early: 0x60000,
+    guard: 0x50000,
+    pred: 0x50000,
+    final: 0x80010,
   },
 ];
 
