@@ -1392,6 +1392,50 @@ let mainMf = null,
               hxBridgeMod.setHxKbase(kbaseI64);
               mark("HX", "bridge kbase updated to real kernel .text base");
 
+              /* ---- kernel dump mode ---- */
+              if (params.get("kdump") === "1") {
+                const DUMP_SIZE = parseInt(params.get("kdsize") || "2097152", 10); /* default 2MB */
+                const CHUNK = 8; /* kread8 returns 8 bytes */
+                const total = Math.floor(DUMP_SIZE / CHUNK);
+                mark("KDUMP", "dumping " + DUMP_SIZE + " bytes from kbase=" + kbaseBig.toString(16));
+                const buf = new Uint8Array(DUMP_SIZE);
+                const dv = new DataView(buf.buffer);
+                let errors = 0;
+                for (let i = 0; i < total; i++) {
+                  try {
+                    const val = hxKrw.kread8(kbaseBig + BigInt(i * CHUNK));
+                    /* write as little-endian u64 */
+                    const lo = Number(val & 0xffffffffn) >>> 0;
+                    const hi = Number((val >> 32n) & 0xffffffffn) >>> 0;
+                    dv.setUint32(i * CHUNK, lo, true);
+                    dv.setUint32(i * CHUNK + 4, hi, true);
+                  } catch (e) {
+                    errors++;
+                    /* zero-fill on read failure */
+                  }
+                  if ((i & 0x3fff) === 0 && i > 0) {
+                    mark("KDUMP", Math.floor(i * 100 / total) + "% (" + (i * CHUNK) + "/" + DUMP_SIZE + ") errs=" + errors);
+                  }
+                }
+                mark("KDUMP", "done — " + DUMP_SIZE + " bytes, " + errors + " errors");
+                /* trigger browser download */
+                try {
+                  const blob = new Blob([buf], { type: "application/octet-stream" });
+                  const url = URL.createObjectURL(blob);
+                  const a = document.createElement("a");
+                  a.href = url;
+                  a.download = "kernel_1404_live_" + kbaseBig.toString(16) + ".bin";
+                  document.body.appendChild(a);
+                  a.click();
+                  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 5000);
+                  mark("KDUMP", "download triggered");
+                } catch (dlErr) {
+                  mark("KDUMP", "download trigger failed: " + dlErr.message);
+                }
+                mark("KDUMP", "stopping here (kdump mode)");
+                return;
+              }
+
               mark("HX", "patching kernel...");
 
               /* Find our proc kernel address.
